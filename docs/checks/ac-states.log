@@ -1,0 +1,15 @@
+# pid 2068 / S6-ACAD-047 验收状态（机器可读文本）
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+# 实测值来源：reports/screenshots.json（真实运行 vite preview 应用后由 scripts/screenshots.mjs 写入）与 tests/instructors.test.tsx（29 条离线用例）。
+AC1 | member_form_crm_selector_visible | true | true | screenshots/01-ac1-member-instructor-form.png
+AC1 | member_form_save_disabled_without_contact | true | true | screenshots/01-ac1-member-instructor-form.png
+AC1 | external_form_manual_display_name_visible | true | true | screenshots/02-ac1-external-expert-form.png
+AC1 | external_form_crm_selector_present | false | false | screenshots/02-ac1-external-expert-form.png
+AC2 | card_switch_checked | true | true | screenshots/03-ac2-card-switch-save-disabled.png
+AC2 | save_disabled_without_consent | true | true | screenshots/03-ac2-card-switch-save-disabled.png
+AC2 | consent_required_hint_visible | true | true | screenshots/03-ac2-card-switch-save-disabled.png
+AC2 | consent_error_visible | true | true | screenshots/03-ac2-card-switch-save-disabled.png
+AC3 | resigned_flag | true | true | screenshots/04-ac3-resigned-contact-disabled.png
+AC3 | resigned_tag_visible | true | true | screenshots/04-ac3-resigned-contact-disabled.png
+AC3 | resigned_select_disabled | true | true | screenshots/04-ac3-resigned-contact-disabled.png
+AC3 | resigned_contact_not_selectable | true | true | tests/instructors.test.tsx
