@@ -47,13 +47,13 @@ npm install
 npm run typecheck     # tsc --noEmit
 npm run test          # vitest run（29 条用例）
 npm run build         # 类型检查 + vite build
-npm run preview       # http://localhost:4678
+npm run preview       # 启动预览服务（端口见 vite.config.ts，默认 4678）
 ```
 
 截图取证（需先 `npm run build` 并另开终端 `npm run preview`）：
 
 ```bash
-npm run screenshots   # 默认 PREVIEW_URL=http://localhost:4678
+npm run screenshots   # 需通过 PREVIEW_URL 指向已启动的预览服务地址
 ```
 
 截图脚本通过 URL 查询参数 `?demo=...` 预置真实应用状态，仍是运行中的应用而非静态稿：
@@ -80,7 +80,7 @@ npm run screenshots   # 默认 PREVIEW_URL=http://localhost:4678
 
 替换 mock 时只需实现同名函数并保持返回类型不变；会员讲师与 CRM 联系人的关联字段为 `contactId`，已离职联系人由 CRM 返回 `employmentStatus = "resigned"`，前端据此禁用选择。
 
-身份与权限（页面访问、创建/编辑/停用权限）由 S2-IAM 提供，本单以 mock 用户 `demo-admin` 占位。
+身份与权限（页面访问、创建/编辑/停用权限）由 S2-IAM 提供，本单使用 mock 用户 `demo-admin` 作为示例身份。
 
 ## 验收截图
 

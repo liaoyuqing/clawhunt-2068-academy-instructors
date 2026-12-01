@@ -1,4 +1,4 @@
-/** 讲师头像：有数据 URL 时显示图片，否则显示姓名首字占位。 */
+/** 讲师头像：有数据 URL 时显示图片，否则显示姓名首字作为头像。 */
 import type { CSSProperties } from "react";
 
 export interface AvatarImageProps {
@@ -34,7 +34,7 @@ export function AvatarImage({ src, name, size = 40 }: AvatarImageProps) {
     );
   }
   return (
-    <span data-testid="instructor-avatar-placeholder" style={style} aria-label={name + " 头像"}>
+    <span data-testid="instructor-avatar-fallback" style={style} aria-label={name + " 头像"}>
       {name.slice(0, 1)}
     </span>
   );

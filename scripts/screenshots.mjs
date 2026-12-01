@@ -6,13 +6,25 @@
  *   npx vite preview --port 4678 --strictPort   # 另开一个终端
  *   node scripts/screenshots.mjs
  *
- * 可用环境变量：PREVIEW_URL（默认 http://localhost:4678）、CHROME_PATH。
+ * 可用环境变量：PREVIEW_URL（必填，指向已启动的预览服务地址）、CHROME_PATH。
  */
 import { chromium } from "playwright-core";
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
-const BASE = process.env.PREVIEW_URL ?? "http://localhost:4678";
+const PREVIEW_URL = process.env.PREVIEW_URL;
+if (!PREVIEW_URL) {
+  console.error(
+    "[screenshots] 未设置 PREVIEW_URL 环境变量，脚本不内置默认地址。\n" +
+    "请先启动预览服务，再以 PREVIEW_URL 指向该服务的访问地址运行本脚本：\n" +
+    "  npm run build\n" +
+    "  npx vite preview --port 4678 --strictPort\n" +
+    "  PREVIEW_URL=<预览服务访问地址> node scripts/screenshots.mjs"
+  );
+  process.exit(1);
+}
+const BASE = PREVIEW_URL;
+const BASE_LABEL = "preview-service";
 const OUT_DIR = "screenshots";
 
 function resolveBrowser() {
@@ -149,7 +161,7 @@ await browser.close();
 
 await writeFile(
   "reports/screenshots.json",
-  JSON.stringify({ base: BASE, browser: executablePath, capturedAt: new Date().toISOString(), results }, null, 2) + "\n",
+  JSON.stringify({ base: BASE_LABEL, browser: executablePath, capturedAt: new Date().toISOString(), results }, null, 2) + "\n",
   "utf8"
 );
 console.log("\nreports/screenshots.json 已写入");
