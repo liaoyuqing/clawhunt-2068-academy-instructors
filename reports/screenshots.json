@@ -1,0 +1,43 @@
+{
+  "base": "http://localhost:4678",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "capturedAt": "2026-12-01T17:04:12.829Z",
+  "results": [
+    {
+      "key": "list",
+      "file": "screenshots/00-instructor-list.png",
+      "rowCount": 8
+    },
+    {
+      "ac": "AC1",
+      "key": "member-form",
+      "file": "screenshots/01-ac1-member-instructor-form.png",
+      "crmSelectorVisible": true,
+      "saveDisabledWithoutContact": true
+    },
+    {
+      "ac": "AC1",
+      "key": "external-form",
+      "file": "screenshots/02-ac1-external-expert-form.png",
+      "manualDisplayNameVisible": true,
+      "crmSelectorVisible": false
+    },
+    {
+      "ac": "AC2",
+      "key": "card-switch",
+      "file": "screenshots/03-ac2-card-switch-save-disabled.png",
+      "switchChecked": true,
+      "saveDisabled": true,
+      "consentHintVisible": true,
+      "consentErrorVisible": true
+    },
+    {
+      "ac": "AC3",
+      "key": "resigned-disabled",
+      "file": "screenshots/04-ac3-resigned-contact-disabled.png",
+      "resignedFlag": "true",
+      "resignedTagVisible": true,
+      "selectDisabled": true
+    }
+  ]
+}

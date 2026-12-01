@@ -1,0 +1,7 @@
+﻿screenshots/00-instructor-list.png | 列表行数=8
+screenshots/01-ac1-member-instructor-form.png | CRM选择器可见=true | 未选联系人保存禁用=true
+screenshots/02-ac1-external-expert-form.png | 手动展示名可见=true | CRM选择器存在=false
+screenshots/03-ac2-card-switch-save-disabled.png | 开关打开=true | 保存禁用=true | 附件必填提示=true | 校验错误=true
+screenshots/04-ac3-resigned-contact-disabled.png | data-resigned=true | 已离职标签=true | 选择按钮禁用=true
+
+reports/screenshots.json 已写入
